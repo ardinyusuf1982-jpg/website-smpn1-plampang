@@ -1,0 +1,805 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SMPN 1 PLAMPANG — Website Resmi Sekolah</title>
+  <link rel="icon" type="image/png" href="assets/logo-smpn1.png" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+          },
+          colors: {
+            navy: {
+              950: '#071324',
+              900: '#0a192f',
+              800: '#0f294a',
+              700: '#163a68',
+              600: '#1e3a8a',
+            },
+            gold: {
+              400: '#fbbf24',
+              500: '#f59e0b',
+              600: '#d97706',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    @keyframes marquee {
+      0% { transform: translateX(0%); }
+      100% { transform: translateX(-50%); }
+    }
+    .animate-marquee {
+      display: inline-flex;
+      white-space: nowrap;
+      animation: marquee 28s linear infinite;
+    }
+    .animate-marquee:hover {
+      animation-play-state: paused;
+    }
+    .preview-mobile {
+      max-width: 410px !important;
+      margin: 1.5rem auto !important;
+      border: 10px solid #0f294a;
+      border-radius: 2rem;
+      box-shadow: 0 25px 60px -15px rgba(10, 25, 47, 0.45);
+      overflow-x: hidden;
+    }
+    @media print {
+      body * { visibility: hidden; }
+      #printArea, #printArea * { visibility: visible; }
+      #printArea { position: absolute; left: 0; top: 0; width: 100%; }
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased">
+
+  <!-- TOP DEVELOPER & PREVIEW BAR -->
+  <div class="bg-navy-950 text-slate-200 text-xs py-2 px-4 border-b border-navy-800">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-3 flex-wrap">
+        <span class="inline-flex items-center gap-1.5 bg-navy-800 text-gold-400 font-semibold px-2.5 py-0.5 rounded-full border border-navy-700">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+          Portal Resmi Sekolah • NPSN: 50203367
+        </span>
+        <span class="text-slate-300">Pengembang: <strong class="text-white">Ardin Yusuf</strong></span>
+      </div>
+      <div class="flex items-center gap-2">
+        <span class="hidden sm:inline text-slate-400">Pratinjau Layar:</span>
+        <button onclick="setViewport('desktop')" id="btnDesktop" class="px-2.5 py-1 rounded bg-navy-700 text-white font-semibold transition">Laptop / Desktop</button>
+        <button onclick="setViewport('mobile')" id="btnMobile" class="px-2.5 py-1 rounded bg-navy-900 text-slate-300 hover:text-white transition">Tampilan HP</button>
+        <span id="liveClock" class="hidden md:inline-block pl-2 border-l border-navy-800 text-gold-400 font-mono"></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN WRAPPER -->
+  <div id="siteWrapper" class="transition-all duration-300 bg-slate-50">
+
+    <!-- STICKY NAVBAR -->
+    <header class="sticky top-0 z-40 bg-navy-900/95 backdrop-blur border-b border-navy-800 shadow-lg">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex items-center justify-between h-20">
+          <!-- Brand + Logo -->
+          <a href="#beranda" class="flex items-center gap-3.5 group">
+            <div class="w-12 h-12 rounded-xl bg-white p-1 shadow-md flex items-center justify-center overflow-hidden shrink-0">
+              <img src="assets/logo-smpn1.png" alt="Logo SMPN 1 Plampang"
+                   onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><polygon points=%2250,4 94,28 80,92 20,92 6,28%22 fill=%22%230284c7%22 stroke=%22%230f172a%22 stroke-width=%224%22/><text x=%2250%22 y=%2245%22 font-size=%2214%22 font-weight=%22bold%22 text-anchor=%22middle%22 fill=%22%230f172a%22>SMPN 1</text><text x=%2250%22 y=%2284%22 font-size=%2211%22 font-weight=%22bold%22 text-anchor=%22middle%22 fill=%22%230f172a%22>PLAMPANG</text><rect x=%2246%22 y=%2238%22 width=%228%22 height=%2234%22 fill=%22%23dc2626%22/></svg>';"
+                   class="w-full h-full object-contain" />
+            </div>
+            <div>
+              <div class="text-white font-extrabold text-lg sm:text-xl tracking-tight leading-tight group-hover:text-gold-400 transition">
+                SMPN 1 PLAMPANG
+              </div>
+              <div class="text-xs text-slate-300">Kabupaten Sumbawa • Nusa Tenggara Barat</div>
+            </div>
+          </a>
+
+          <!-- Desktop Menu -->
+          <nav class="hidden lg:flex items-center gap-6 text-sm font-medium text-slate-200">
+            <a href="#beranda" class="hover:text-gold-400 transition">Beranda</a>
+            <a href="#profil" class="hover:text-gold-400 transition">Profil & Pimpinan</a>
+            <a href="#berita" class="hover:text-gold-400 transition">Berita & Komite</a>
+            <a href="#akademik" class="hover:text-gold-400 transition">Akademik & CBT</a>
+            <a href="#ppdb" class="hover:text-gold-400 transition">PPDB Online</a>
+            <a href="#layanan" class="hover:text-gold-400 transition">Layanan TU</a>
+            <a href="#kontak" class="hover:text-gold-400 transition">Kontak</a>
+          </nav>
+
+          <!-- Action Buttons -->
+          <div class="flex items-center gap-2">
+            <button onclick="toggleAdminModal()" class="px-3.5 py-2 rounded-lg bg-gold-500 hover:bg-gold-400 text-navy-950 font-bold text-xs sm:text-sm shadow transition">
+              Mode Admin
+            </button>
+            <button onclick="toggleMobileMenu()" class="lg:hidden p-2 rounded-lg text-white hover:bg-navy-800">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mobile Menu Drawer -->
+      <div id="mobileMenu" class="hidden lg:hidden bg-navy-800 border-t border-navy-700 px-4 py-3 space-y-2 text-sm text-slate-100">
+        <a href="#beranda" onclick="toggleMobileMenu()" class="block py-1.5 hover:text-gold-400">Beranda</a>
+        <a href="#profil" onclick="toggleMobileMenu()" class="block py-1.5 hover:text-gold-400">Profil & Pimpinan</a>
+        <a href="#berita" onclick="toggleMobileMenu()" class="block py-1.5 hover:text-gold-400">Berita & Komite</a>
+        <a href="#akademik" onclick="toggleMobileMenu()" class="block py-1.5 hover:text-gold-400">Akademik & CBT</a>
+        <a href="#ppdb" onclick="toggleMobileMenu()" class="block py-1.5 hover:text-gold-400">PPDB Online</a>
+        <a href="#layanan" onclick="toggleMobileMenu()" class="block py-1.5 hover:text-gold-400">Layanan TU</a>
+        <a href="#kontak" onclick="toggleMobileMenu()" class="block py-1.5 hover:text-gold-400">Kontak</a>
+      </div>
+    </header>
+
+    <!-- RUNNING ANNOUNCEMENT TICKER -->
+    <div class="bg-navy-800 text-white border-b border-navy-700 overflow-hidden py-2">
+      <div class="max-w-7xl mx-auto px-4 flex items-center gap-3">
+        <span class="bg-gold-500 text-navy-950 text-xs font-extrabold px-2.5 py-0.5 rounded uppercase shrink-0">Info Sekolah</span>
+        <div class="overflow-hidden w-full">
+          <div class="animate-marquee text-xs sm:text-sm text-slate-200 gap-10">
+            <span>📢 Rapat Komite Sekolah & Program "1 Jam Bersama Ayah Bunda / Wali Siswa" telah terlaksana dengan lancar.</span>
+            <span>🏫 Selamat Datang di Portal Resmi SMPN 1 PLAMPANG (NPSN: 50203367) — Jln. Raya Lintas Sumbawa-Bima KM 61.</span>
+            <span>💻 Akses Portal CBT & Layanan Administrasi Siswa kini lebih mudah dan terpadu.</span>
+            <span>📢 Rapat Komite Sekolah & Program "1 Jam Bersama Ayah Bunda / Wali Siswa" telah terlaksana dengan lancar.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- HERO SECTION -->
+    <section id="beranda" class="relative bg-gradient-to-br from-navy-950 via-navy-900 to-navy-700 text-white py-16 sm:py-24 overflow-hidden">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div class="grid lg:grid-cols-12 gap-10 items-center">
+          <div class="lg:col-span-7 space-y-6">
+            <div class="inline-flex items-center gap-2 bg-white/10 border border-white/20 rounded-full px-4 py-1.5 text-xs sm:text-sm text-gold-400 font-semibold">
+              <span>Unggul dalam Prestasi • Berkarakter • Berbudaya</span>
+            </div>
+            <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight">
+              Website Resmi <span class="text-gold-400">SMPN 1 PLAMPANG</span>
+            </h1>
+            <p class="text-slate-200 text-base sm:text-lg leading-relaxed max-w-2xl">
+              Pusat informasi akademik, kegiatan sekolah, sinergi komite & wali murid, serta layanan digital terpadu untuk peserta didik, pendidik, dan masyarakat Plampang, Kabupaten Sumbawa.
+            </p>
+            <div class="flex flex-wrap gap-3 pt-2">
+              <a href="#ppdb" class="px-6 py-3 rounded-xl bg-gold-500 hover:bg-gold-400 text-navy-950 font-bold text-sm shadow-lg transition">
+                Pendaftaran PPDB Online
+              </a>
+              <a href="#berita" class="px-6 py-3 rounded-xl bg-white/10 hover:bg-white/20 border border-white/25 text-white font-semibold text-sm transition">
+                Berita & Info Komite
+              </a>
+              <a href="#akademik" class="px-6 py-3 rounded-xl bg-navy-800 hover:bg-navy-700 border border-navy-600 text-slate-100 font-semibold text-sm transition">
+                Portal Ujian CBT
+              </a>
+            </div>
+            <div class="pt-2 text-xs text-slate-300">
+              Dikembangkan oleh <strong class="text-gold-400">Ardin Yusuf</strong> • SMPN 1 PLAMPANG
+            </div>
+          </div>
+
+          <!-- Hero Info Card -->
+          <div class="lg:col-span-5">
+            <div class="bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl p-6 shadow-2xl space-y-5">
+              <div class="flex items-center gap-4 border-b border-white/15 pb-4">
+                <div class="w-16 h-16 rounded-2xl bg-white p-1.5 shrink-0 flex items-center justify-center">
+                  <img src="assets/logo-smpn1.png" alt="Logo SMPN 1 Plampang"
+                       onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><polygon points=%2250,4 94,28 80,92 20,92 6,28%22 fill=%22%230284c7%22 stroke=%22%230f172a%22 stroke-width=%224%22/><text x=%2250%22 y=%2245%22 font-size=%2214%22 font-weight=%22bold%22 text-anchor=%22middle%22 fill=%22%230f172a%22>SMPN 1</text><text x=%2250%22 y=%2284%22 font-size=%2211%22 font-weight=%22bold%22 text-anchor=%22middle%22 fill=%22%230f172a%22>PLAMPANG</text><rect x=%2246%22 y=%2238%22 width=%228%22 height=%2234%22 fill=%22%23dc2626%22/></svg>';"
+                       class="w-full h-full object-contain" />
+                </div>
+                <div>
+                  <span class="text-xs uppercase tracking-wider text-gold-400 font-bold">Identitas Satuan Pendidikan</span>
+                  <h2 class="text-xl font-extrabold text-white">SMP NEGERI 1 PLAMPANG</h2>
+                  <p class="text-xs text-slate-300">NPSN: 50203367 • Status: Negeri</p>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-2 gap-3 text-sm">
+                <div class="bg-navy-950/60 p-3.5 rounded-xl border border-white/10">
+                  <div class="text-xs text-slate-400">Kepala Sekolah</div>
+                  <div class="font-bold text-white mt-0.5">Suaedi, S.Pd</div>
+                </div>
+                <div class="bg-navy-950/60 p-3.5 rounded-xl border border-white/10">
+                  <div class="text-xs text-slate-400">Wakil Kepala Sekolah</div>
+                  <div class="font-bold text-white mt-0.5">Akmal Rateja Sukmana, S.Pd</div>
+                </div>
+                <div class="bg-navy-950/60 p-3.5 rounded-xl border border-white/10 col-span-2">
+                  <div class="text-xs text-slate-400">Alamat & Kontak Resmi</div>
+                  <div class="font-medium text-slate-100 mt-0.5">Jln. Raya Lintas Sumbawa–Bima KM 61, Plampang, Sumbawa</div>
+                  <div class="text-xs text-gold-400 mt-1">Telp: (0371) 23862</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROFIL, SAMBUTAN & PIMPINAN -->
+    <section id="profil" class="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-10">
+        <span class="text-xs font-bold uppercase tracking-wider text-navy-600 bg-blue-100 px-3 py-1 rounded-full">Profil Sekolah</span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-navy-900 mt-3">Mengenal SMPN 1 Plampang</h2>
+        <p class="text-slate-600 text-sm sm:text-base mt-2">Komitmen bersama mewujudkan lingkungan belajar yang disiplin, inklusif, dan bersinergi dengan orang tua peserta didik.</p>
+      </div>
+
+      <!-- Tabs -->
+      <div class="flex flex-wrap justify-center gap-2 mb-8">
+        <button onclick="switchProfileTab('sambutan')" id="tab-sambutan" class="profile-tab px-5 py-2.5 rounded-xl bg-navy-800 text-white font-semibold text-sm shadow">Sambutan Kepala Sekolah</button>
+        <button onclick="switchProfileTab('visimisi')" id="tab-visimisi" class="profile-tab px-5 py-2.5 rounded-xl bg-white text-slate-700 hover:bg-slate-100 border border-slate-200 font-semibold text-sm">Visi & Misi</button>
+        <button onclick="switchProfileTab('pimpinan')" id="tab-pimpinan" class="profile-tab px-5 py-2.5 rounded-xl bg-white text-slate-700 hover:bg-slate-100 border border-slate-200 font-semibold text-sm">Pimpinan & Komite</button>
+      </div>
+
+      <!-- Tab Content: Sambutan -->
+      <div id="content-sambutan" class="profile-content bg-white rounded-2xl shadow-sm border border-slate-200 p-6 sm:p-10">
+        <div class="grid md:grid-cols-12 gap-8 items-center">
+          <div class="md:col-span-4 text-center">
+            <div class="w-40 h-40 mx-auto rounded-2xl bg-gradient-to-br from-navy-800 to-navy-600 text-white flex flex-col items-center justify-center shadow-lg p-4">
+              <span class="text-4xl font-extrabold text-gold-400">S</span>
+              <span class="text-xs uppercase tracking-wider mt-2 text-slate-200">Kepala Sekolah</span>
+            </div>
+            <h3 class="font-extrabold text-lg text-navy-900 mt-4">Suaedi, S.Pd</h3>
+            <p class="text-xs text-slate-500">Kepala SMPN 1 Plampang</p>
+          </div>
+          <div class="md:col-span-8 space-y-4 text-slate-700 leading-relaxed text-sm sm:text-base">
+            <p class="font-semibold text-navy-900">Assalamu’alaikum Warahmatullahi Wabarakatuh,</p>
+            <p>
+              Puji syukur ke hadirat Tuhan Yang Maha Esa atas hadirnya media informasi digital resmi <strong>SMPN 1 Plampang</strong>. Website ini kami hadirkan sebagai jembatan komunikasi antara sekolah, peserta didik, orang tua/wali siswa, komite sekolah, serta masyarakat luas.
+            </p>
+            <p>
+              Melalui keterbukaan informasi dan kolaborasi yang erat—seperti sinergi dalam rapat komite dan program <em>"1 Jam Bersama Ayah Bunda / Wali Siswa"</em>—kami berharap kualitas pendidikan dan pembinaan karakter siswa di SMPN 1 Plampang terus meningkat.
+            </p>
+            <p class="font-semibold text-navy-900">Wassalamu’alaikum Warahmatullahi Wabarakatuh.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab Content: Visi Misi -->
+      <div id="content-visimisi" class="profile-content hidden bg-white rounded-2xl shadow-sm border border-slate-200 p-6 sm:p-10">
+        <div class="grid md:grid-cols-2 gap-8">
+          <div class="bg-navy-900 text-white rounded-2xl p-6">
+            <span class="text-xs font-bold uppercase tracking-wider text-gold-400">Visi Sekolah</span>
+            <h3 class="text-xl font-bold mt-2 leading-snug">
+              "Terwujudnya Peserta Didik yang Beriman, Berakhlak Mulia, Berprestasi, Terampil, dan Berwawasan Lingkungan."
+            </h3>
+          </div>
+          <div class="space-y-3">
+            <span class="text-xs font-bold uppercase tracking-wider text-navy-700">Misi Utama</span>
+            <ul class="space-y-2.5 text-sm text-slate-700 list-disc pl-5">
+              <li>Menumbuhkan penghayatan dan pengamalan ajaran agama serta budi pekerti luhur dalam kehidupan sehari-hari.</li>
+              <li>Melaksanakan pembelajaran aktif, inovatif, dan pemanfaatan teknologi informasi (CBT & literasi digital).</li>
+              <li>Meningkatkan prestasi akademik maupun non-akademik peserta didik di tingkat kabupaten hingga nasional.</li>
+              <li>Memperkuat kemitraan strategis antara sekolah, komite sekolah, dan orang tua/wali siswa.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab Content: Pimpinan & Komite -->
+      <div id="content-pimpinan" class="profile-content hidden bg-white rounded-2xl shadow-sm border border-slate-200 p-6 sm:p-10">
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <div class="p-5 rounded-xl border border-slate-200 bg-slate-50">
+            <span class="text-xs font-bold text-navy-600 uppercase">Kepala Sekolah</span>
+            <h4 class="font-extrabold text-navy-900 text-base mt-1">Suaedi, S.Pd</h4>
+            <p class="text-xs text-slate-500 mt-1">SMPN 1 Plampang</p>
+          </div>
+          <div class="p-5 rounded-xl border border-slate-200 bg-slate-50">
+            <span class="text-xs font-bold text-navy-600 uppercase">Wakil Kepala Sekolah</span>
+            <h4 class="font-extrabold text-navy-900 text-base mt-1">Akmal Rateja Sukmana, S.Pd</h4>
+            <p class="text-xs text-slate-500 mt-1">SMPN 1 Plampang</p>
+          </div>
+          <div class="p-5 rounded-xl border border-slate-200 bg-slate-50">
+            <span class="text-xs font-bold text-amber-700 uppercase">Komite Sekolah</span>
+            <h4 class="font-extrabold text-navy-900 text-base mt-1">Marga Utama, S.AP</h4>
+            <p class="text-xs text-slate-500 mt-1">Ketua Komite Periode Sebelumnya (Pengurus baru dalam proses penetapan resmi)</p>
+          </div>
+          <div class="p-5 rounded-xl border border-navy-200 bg-blue-50/60">
+            <span class="text-xs font-bold text-navy-700 uppercase">Pengembang Website</span>
+            <h4 class="font-extrabold text-navy-900 text-base mt-1">Ardin Yusuf</h4>
+            <p class="text-xs text-slate-600 mt-1">Pengembang Portal Informasi SMPN 1 Plampang</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BERITA & KEGIATAN KOMITE -->
+    <section id="berita" class="py-16 bg-slate-100 border-y border-slate-200">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-navy-700 bg-white px-3 py-1 rounded-full border border-slate-200">Kabar Sekolah</span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-navy-900 mt-3">Berita, Pengumuman & Agenda Komite</h2>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <input type="text" id="searchNews" onkeyup="renderNews()" placeholder="Cari berita..." class="px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-sm focus:outline-none focus:border-navy-700" />
+            <select id="filterCategory" onchange="renderNews()" class="px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-sm focus:outline-none focus:border-navy-700">
+              <option value="Semua">Semua Kategori</option>
+              <option value="Komite & Wali Siswa">Komite & Wali Siswa</option>
+              <option value="Pengumuman">Pengumuman</option>
+              <option value="Kegiatan">Kegiatan</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="newsGrid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+      </div>
+    </section>
+
+    <!-- AKADEMIK & PORTAL CBT -->
+    <section id="akademik" class="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-10">
+        <span class="text-xs font-bold uppercase tracking-wider text-navy-600 bg-blue-100 px-3 py-1 rounded-full">Layanan Akademik</span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-navy-900 mt-3">Portal Digital & Jadwal Sekolah</h2>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-6">
+        <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="w-12 h-12 rounded-xl bg-navy-800 text-gold-400 flex items-center justify-center font-extrabold text-lg mb-4">CBT</div>
+            <h3 class="text-lg font-extrabold text-navy-900">Portal Ujian Berbasis Komputer</h3>
+            <p class="text-sm text-slate-600 mt-2">Akses ruang ujian sekolah (CBT / Exambro) untuk Asesmen Sumatif dan Try Out siswa SMPN 1 Plampang.</p>
+          </div>
+          <button onclick="alert('Tautan Portal CBT SMPN 1 Plampang siap dihubungkan ke server lokal atau GitHub CBT Anda.')" class="mt-6 w-full py-2.5 rounded-xl bg-navy-800 hover:bg-navy-700 text-white font-semibold text-sm transition">
+            Buka Ruang CBT
+          </button>
+        </div>
+
+        <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="w-12 h-12 rounded-xl bg-navy-800 text-gold-400 flex items-center justify-center font-extrabold text-lg mb-4">KBM</div>
+            <h3 class="text-lg font-extrabold text-navy-900">Jam Belajar & Tata Tertib</h3>
+            <ul class="text-sm text-slate-600 mt-2 space-y-1.5">
+              <li>• <strong>Senin – Kamis:</strong> 07.15 – 13.40 WITA</li>
+              <li>• <strong>Jumat:</strong> 07.15 – 11.15 WITA</li>
+              <li>• <strong>Sabtu:</strong> 07.15 – 12.30 WITA & Ekstrakurikuler</li>
+            </ul>
+          </div>
+          <div class="mt-6 text-xs text-navy-700 font-semibold bg-blue-50 px-3 py-2 rounded-lg">
+            Apel pagi dilaksanakan 15 menit sebelum jam pertama.
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="w-12 h-12 rounded-xl bg-navy-800 text-gold-400 flex items-center justify-center font-extrabold text-lg mb-4">ORTU</div>
+            <h3 class="text-lg font-extrabold text-navy-900">1 Jam Bersama Ayah Bunda</h3>
+            <p class="text-sm text-slate-600 mt-2">Program komunikasi dan pendampingan karakter antara orang tua/wali siswa dengan pihak sekolah serta komite.</p>
+          </div>
+          <a href="#berita" class="mt-6 block text-center w-full py-2.5 rounded-xl border border-navy-800 text-navy-800 hover:bg-navy-800 hover:text-white font-semibold text-sm transition">
+            Lihat Laporan Kegiatan
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- PPDB ONLINE & TRACKING SURAT TU -->
+    <section id="ppdb" class="py-16 bg-navy-900 text-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid lg:grid-cols-12 gap-8">
+          <!-- Form PPDB -->
+          <div class="lg:col-span-7 bg-white text-slate-800 rounded-2xl p-6 sm:p-8 shadow-xl">
+            <span class="text-xs font-bold uppercase tracking-wider text-navy-700 bg-blue-100 px-3 py-1 rounded-full">Penerimaan Peserta Didik Baru</span>
+            <h2 class="text-2xl font-extrabold text-navy-900 mt-3">Formulir Pra-Pendaftaran PPDB Online</h2>
+            <p class="text-sm text-slate-600 mt-1 mb-6">Isi data calon peserta didik untuk mendapatkan nomor bukti pendaftaran digital SMPN 1 Plampang.</p>
+
+            <form onsubmit="submitPPDB(event)" class="space-y-4">
+              <div class="grid sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs font-bold text-slate-700 mb-1">Nama Lengkap Calon Siswa</label>
+                  <input type="text" id="ppdbNama" required placeholder="Contoh: Ahmad Fauzan" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm" />
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-slate-700 mb-1">NISN (10 Digit)</label>
+                  <input type="text" id="ppdbNisn" required placeholder="Contoh: 0134567890" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm" />
+                </div>
+              </div>
+              <div class="grid sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs font-bold text-slate-700 mb-1">Asal Sekolah (SD / MI)</label>
+                  <input type="text" id="ppdbAsal" required placeholder="Contoh: SDN 1 Plampang" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm" />
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-slate-700 mb-1">Jalur Pendaftaran</label>
+                  <select id="ppdbJalur" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm">
+                    <option value="Zonasi">Jalur Zonasi</option>
+                    <option value="Afirmasi">Jalur Afirmasi</option>
+                    <option value="Prestasi">Jalur Prestasi</option>
+                    <option value="Perpindahan Tugas">Perpindahan Tugas Orang Tua</option>
+                  </select>
+                </div>
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Nama Orang Tua / Wali & No. HP</label>
+                <input type="text" id="ppdbOrtu" required placeholder="Contoh: Bpk. Hendra - 08123456789" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm" />
+              </div>
+              <button type="submit" class="w-full py-3 rounded-xl bg-navy-800 hover:bg-navy-700 text-white font-bold text-sm shadow transition">
+                Daftar & Cetak Bukti PPDB
+              </button>
+            </form>
+          </div>
+
+          <!-- Tracking Surat TU -->
+          <div id="layanan" class="lg:col-span-5 bg-navy-800/90 border border-navy-700 rounded-2xl p-6 sm:p-8 flex flex-col justify-between">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-gold-400">Layanan Tata Usaha</span>
+              <h3 class="text-2xl font-extrabold text-white mt-2">Cek Status Surat & Legalisir</h3>
+              <p class="text-sm text-slate-300 mt-2">Masukkan nomor tiket layanan TU (contoh uji coba: <code class="text-gold-400">TU-001</code> atau <code class="text-gold-400">TU-002</code>).</p>
+
+              <div class="mt-5 flex gap-2">
+                <input type="text" id="ticketInput" placeholder="Masukkan Nomor Tiket..." class="w-full px-3.5 py-2.5 rounded-xl bg-navy-950 border border-navy-600 text-white text-sm" />
+                <button onclick="checkTicket()" class="px-4 py-2.5 rounded-xl bg-gold-500 hover:bg-gold-400 text-navy-950 font-bold text-sm shrink-0">
+                  Cek
+                </button>
+              </div>
+              <div id="ticketResult" class="mt-4 hidden p-4 rounded-xl bg-navy-950/80 border border-navy-600 text-sm"></div>
+            </div>
+
+            <div class="mt-8 pt-5 border-t border-navy-700 text-xs text-slate-300 space-y-1">
+              <div class="font-bold text-white">Jam Pelayanan Tata Usaha:</div>
+              <div>Senin – Sabtu: 07.30 – 14.00 WITA</div>
+              <div>Telp Kantor: (0371) 23862</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- KONTAK & FOOTER -->
+    <footer id="kontak" class="bg-navy-950 text-slate-300 pt-14 pb-8 border-t border-navy-800">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid md:grid-cols-3 gap-8 pb-10 border-b border-navy-800">
+          <div class="space-y-3">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-lg bg-white p-1 flex items-center justify-center">
+                <img src="assets/logo-smpn1.png" alt="Logo SMPN 1 Plampang"
+                     onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><polygon points=%2250,4 94,28 80,92 20,92 6,28%22 fill=%22%230284c7%22 stroke=%22%230f172a%22 stroke-width=%224%22/><text x=%2250%22 y=%2245%22 font-size=%2214%22 font-weight=%22bold%22 text-anchor=%22middle%22 fill=%22%230f172a%22>SMPN 1</text><text x=%2250%22 y=%2284%22 font-size=%2211%22 font-weight=%22bold%22 text-anchor=%22middle%22 fill=%22%230f172a%22>PLAMPANG</text><rect x=%2246%22 y=%2238%22 width=%228%22 height=%2234%22 fill=%22%23dc2626%22/></svg>';"
+                     class="w-full h-full object-contain" />
+              </div>
+              <div>
+                <div class="text-white font-extrabold text-base">SMPN 1 PLAMPANG</div>
+                <div class="text-xs text-gold-400">NPSN: 50203367</div>
+              </div>
+            </div>
+            <p class="text-sm text-slate-400">
+              Jln. Raya Lintas Sumbawa–Bima KM 61, Plampang, Kabupaten Sumbawa, Nusa Tenggara Barat.
+            </p>
+            <p class="text-sm text-slate-300">Telepon: <strong>(0371) 23862</strong></p>
+          </div>
+
+          <div class="space-y-2 text-sm">
+            <div class="text-white font-bold mb-2">Pimpinan & Struktur</div>
+            <div>Kepala Sekolah: <strong class="text-white">Suaedi, S.Pd</strong></div>
+            <div>Wakil Kepala Sekolah: <strong class="text-white">Akmal Rateja Sukmana, S.Pd</strong></div>
+            <div>Ketua Komite (Periode Sebelumnya): <strong class="text-white">Marga Utama, S.AP</strong></div>
+          </div>
+
+          <div class="space-y-2 text-sm">
+            <div class="text-white font-bold mb-2">Informasi Website</div>
+            <p class="text-slate-400">Portal resmi informasi sekolah, kegiatan komite, layanan TU, dan pendaftaran PPDB online.</p>
+            <div class="pt-2">
+              <span class="inline-block bg-navy-900 border border-navy-700 px-3 py-1.5 rounded-lg text-xs text-slate-200">
+                Pengembang: <strong class="text-gold-400">Ardin Yusuf</strong>
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-400">
+          <div>© 2026 SMPN 1 PLAMPANG. Hak Cipta Dilindungi.</div>
+          <div>Dikembangkan oleh <strong class="text-white">Ardin Yusuf</strong></div>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- MODAL BACA BERITA -->
+  <div id="newsModal" class="hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-2xl w-full p-6 sm:p-8 shadow-2xl space-y-4">
+      <div class="flex items-start justify-between gap-4">
+        <div>
+          <span id="modalNewsCat" class="text-xs font-bold uppercase px-2.5 py-1 rounded-full bg-blue-100 text-navy-800"></span>
+          <h3 id="modalNewsTitle" class="text-xl sm:text-2xl font-extrabold text-navy-900 mt-2"></h3>
+          <div id="modalNewsDate" class="text-xs text-slate-500 mt-1"></div>
+        </div>
+        <button onclick="closeNewsModal()" class="p-2 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold">✕</button>
+      </div>
+      <div id="modalNewsBody" class="text-sm sm:text-base text-slate-700 leading-relaxed space-y-3 border-t border-slate-200 pt-4"></div>
+    </div>
+  </div>
+
+  <!-- MODAL MODE ADMIN -->
+  <div id="adminModal" class="hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-xl w-full p-6 sm:p-8 shadow-2xl space-y-5 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between border-b border-slate-200 pb-3">
+        <div>
+          <h3 class="text-lg font-extrabold text-navy-900">Mode Admin Pengelola Berita</h3>
+          <p class="text-xs text-slate-500">Tambah atau hapus berita/pengumuman tanpa mengedit kode HTML</p>
+        </div>
+        <button onclick="toggleAdminModal()" class="p-2 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold">✕</button>
+      </div>
+
+      <!-- Login PIN -->
+      <div id="adminLoginBox" class="space-y-3">
+        <label class="block text-xs font-bold text-slate-700">Masukkan PIN Admin (Default: 123456)</label>
+        <div class="flex gap-2">
+          <input type="password" id="adminPinInput" placeholder="••••••" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm" />
+          <button onclick="verifyAdminPin()" class="px-5 py-2.5 rounded-xl bg-navy-800 text-white font-bold text-sm">Masuk</button>
+        </div>
+      </div>
+
+      <!-- Panel Form Admin -->
+      <div id="adminPanelBox" class="hidden space-y-5">
+        <form onsubmit="addNewsItem(event)" class="space-y-3 bg-slate-50 p-4 rounded-xl border border-slate-200">
+          <div class="text-sm font-bold text-navy-900">+ Publikasikan Berita / Pengumuman Baru</div>
+          <input type="text" id="newTitle" required placeholder="Judul Berita / Pengumuman" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm" />
+          <div class="grid grid-cols-2 gap-2">
+            <select id="newCat" class="px-3 py-2 rounded-lg border border-slate-300 text-sm">
+              <option value="Komite & Wali Siswa">Komite & Wali Siswa</option>
+              <option value="Pengumuman">Pengumuman</option>
+              <option value="Kegiatan">Kegiatan</option>
+            </select>
+            <input type="text" id="newDate" required value="3 Desember 2026" class="px-3 py-2 rounded-lg border border-slate-300 text-sm" />
+          </div>
+          <textarea id="newBody" rows="3" required placeholder="Tulis isi lengkap berita di sini..." class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm"></textarea>
+          <button type="submit" class="w-full py-2.5 rounded-lg bg-gold-500 hover:bg-gold-400 text-navy-950 font-bold text-sm">
+            Simpan & Tayangkan Berita
+          </button>
+        </form>
+
+        <div>
+          <div class="text-xs font-bold uppercase text-slate-500 mb-2">Daftar Berita Terpasang</div>
+          <div id="adminNewsList" class="space-y-2 text-sm"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL BUKTI PPDB -->
+  <div id="ppdbModal" class="hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
+    <div id="printArea" class="bg-white rounded-2xl max-w-lg w-full p-6 sm:p-8 shadow-2xl space-y-4">
+      <div class="flex items-center gap-3 border-b-2 border-navy-900 pb-4">
+        <img src="assets/logo-smpn1.png" alt="Logo"
+             onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><polygon points=%2250,4 94,28 80,92 20,92 6,28%22 fill=%22%230284c7%22 stroke=%22%230f172a%22 stroke-width=%224%22/><text x=%2250%22 y=%2245%22 font-size=%2214%22 font-weight=%22bold%22 text-anchor=%22middle%22 fill=%22%230f172a%22>SMPN 1</text><text x=%2250%22 y=%2284%22 font-size=%2211%22 font-weight=%22bold%22 text-anchor=%22middle%22 fill=%22%230f172a%22>PLAMPANG</text><rect x=%2246%22 y=%2238%22 width=%228%22 height=%2234%22 fill=%22%23dc2626%22/></svg>';"
+             class="w-12 h-12 object-contain" />
+        <div>
+          <div class="font-extrabold text-navy-900 text-base">BUKTI PRA-PENDAFTARAN PPDB</div>
+          <div class="text-xs text-slate-600">SMPN 1 PLAMPANG • NPSN: 50203367</div>
+          <div class="text-[11px] text-slate-500">Jln. Raya Lintas Sumbawa–Bima KM 61, Plampang</div>
+        </div>
+      </div>
+      <div id="ppdbReceiptBody" class="space-y-2 text-sm text-slate-700"></div>
+      <div class="flex gap-2 pt-3">
+        <button onclick="window.print()" class="w-full py-2.5 rounded-xl bg-navy-800 text-white font-bold text-sm">Cetak / Simpan PDF</button>
+        <button onclick="document.getElementById('ppdbModal').classList.add('hidden')" class="px-4 py-2.5 rounded-xl bg-slate-200 text-slate-800 font-bold text-sm">Tutup</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Jam WITA Real-Time
+    function updateClock() {
+      const now = new Date();
+      const opts = { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit', second: '2-digit' };
+      document.getElementById('liveClock').textContent = now.toLocaleDateString('id-ID', opts) + ' WITA';
+    }
+    setInterval(updateClock, 1000);
+    updateClock();
+
+    // Switch Viewport Desktop / Mobile
+    function setViewport(mode) {
+      const wrapper = document.getElementById('siteWrapper');
+      const btnD = document.getElementById('btnDesktop');
+      const btnM = document.getElementById('btnMobile');
+      if (mode === 'mobile') {
+        wrapper.classList.add('preview-mobile');
+        btnM.classList.replace('bg-navy-900', 'bg-navy-700');
+        btnM.classList.replace('text-slate-300', 'text-white');
+        btnD.classList.replace('bg-navy-700', 'bg-navy-900');
+        btnD.classList.replace('text-white', 'text-slate-300');
+      } else {
+        wrapper.classList.remove('preview-mobile');
+        btnD.classList.replace('bg-navy-900', 'bg-navy-700');
+        btnD.classList.replace('text-slate-300', 'text-white');
+        btnM.classList.replace('bg-navy-700', 'bg-navy-900');
+        btnM.classList.replace('text-white', 'text-slate-300');
+      }
+    }
+
+    function toggleMobileMenu() {
+      document.getElementById('mobileMenu').classList.toggle('hidden');
+    }
+
+    // Tabs Profil
+    function switchProfileTab(tab) {
+      document.querySelectorAll('.profile-content').forEach(el => el.classList.add('hidden'));
+      document.getElementById('content-' + tab).classList.remove('hidden');
+      document.querySelectorAll('.profile-tab').forEach(btn => {
+        btn.className = 'profile-tab px-5 py-2.5 rounded-xl bg-white text-slate-700 hover:bg-slate-100 border border-slate-200 font-semibold text-sm';
+      });
+      document.getElementById('tab-' + tab).className = 'profile-tab px-5 py-2.5 rounded-xl bg-navy-800 text-white font-semibold text-sm shadow';
+    }
+
+    // Data Berita Default + LocalStorage
+    const defaultNews = [
+      {
+        id: 1,
+        title: 'Rapat Komite Sekolah & Program "1 Jam Bersama Ayah Bunda / Wali Siswa"',
+        category: 'Komite & Wali Siswa',
+        date: '3 Desember 2026',
+        body: 'SMPN 1 Plampang telah melaksanakan Rapat Komite Sekolah yang dirangkaikan dengan kegiatan "1 Jam Bersama Ayah Bunda / Wali Siswa". Dalam kesempatan tersebut, pengurus komite periode sebelumnya di bawah kepemimpinan Bapak Marga Utama, S.AP mengajukan permohonan istirahat setelah menuntaskan masa pengabdiannya, dan forum sekaligus melaksanakan pemilihan pengurus komite yang baru. Susunan lengkap pengurus komite baru akan diumumkan secara resmi setelah penetapan administrasi sekolah.'
+      },
+      {
+        id: 2,
+        title: 'Kesiapan Pelaksanaan Ujian Berbasis Komputer (CBT) Semester Ganjil',
+        category: 'Pengumuman',
+        date: '1 Desember 2026',
+        body: 'Dalam rangka mendukung evaluasi pembelajaran berbasis digital, SMPN 1 Plampang menyiapkan ruang ujian berbasis komputer (CBT) bagi seluruh peserta didik. Siswa diharapkan memastikan kartu peserta dan jadwal sesi ujian sesuai arahan wali kelas.'
+      },
+      {
+        id: 3,
+        title: 'Sinergi Pembinaan Karakter & Kedisiplinan Peserta Didik',
+        category: 'Kegiatan',
+        date: '25 November 2026',
+        body: 'Bersama Kepala Sekolah Bapak Suaedi, S.Pd dan Wakil Kepala Sekolah Bapak Akmal Rateja Sukmana, S.Pd, dewan guru terus memperkuat budaya disiplin, kebersihan lingkungan sekolah, serta pendampingan bakat minat siswa.'
+      }
+    ];
+
+    let newsData = JSON.parse(localStorage.getItem('smpn1_plampang_news')) || defaultNews;
+
+    function saveNews() {
+      localStorage.setItem('smpn1_plampang_news', JSON.stringify(newsData));
+    }
+
+    function renderNews() {
+      const grid = document.getElementById('newsGrid');
+      const query = document.getElementById('searchNews').value.toLowerCase();
+      const cat = document.getElementById('filterCategory').value;
+
+      const filtered = newsData.filter(item => {
+        const matchCat = cat === 'Semua' || item.category === cat;
+        const matchText = item.title.toLowerCase().includes(query) || item.body.toLowerCase().includes(query);
+        return matchCat && matchText;
+      });
+
+      grid.innerHTML = filtered.map(item => `
+        <article class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm hover:shadow-md transition flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 text-xs mb-3">
+              <span class="px-2.5 py-1 rounded-full bg-blue-50 text-navy-800 font-bold">${item.category}</span>
+              <span class="text-slate-400">${item.date}</span>
+            </div>
+            <h3 class="font-extrabold text-lg text-navy-900 leading-snug mb-2">${item.title}</h3>
+            <p class="text-sm text-slate-600 line-clamp-3">${item.body}</p>
+          </div>
+          <button onclick="openNewsModal(${item.id})" class="mt-5 text-left text-sm font-bold text-navy-700 hover:text-gold-600 transition">
+            Baca Selengkapnya →
+          </button>
+        </article>
+      `).join('');
+
+      renderAdminList();
+    }
+
+    function openNewsModal(id) {
+      const item = newsData.find(n => n.id === id);
+      if (!item) return;
+      document.getElementById('modalNewsCat').textContent = item.category;
+      document.getElementById('modalNewsTitle').textContent = item.title;
+      document.getElementById('modalNewsDate').textContent = 'Dipublikasikan: ' + item.date + ' • SMPN 1 PLAMPANG';
+      document.getElementById('modalNewsBody').innerHTML = `<p>${item.body}</p>`;
+      document.getElementById('newsModal').classList.remove('hidden');
+    }
+
+    function closeNewsModal() {
+      document.getElementById('newsModal').classList.add('hidden');
+    }
+
+    // Mode Admin
+    let isAdminUnlocked = false;
+    function toggleAdminModal() {
+      document.getElementById('adminModal').classList.toggle('hidden');
+    }
+
+    function verifyAdminPin() {
+      const pin = document.getElementById('adminPinInput').value;
+      if (pin === '123456') {
+        isAdminUnlocked = true;
+        document.getElementById('adminLoginBox').classList.add('hidden');
+        document.getElementById('adminPanelBox').classList.remove('hidden');
+        renderAdminList();
+      } else {
+        alert('PIN salah! Gunakan PIN default: 123456');
+      }
+    }
+
+    function addNewsItem(e) {
+      e.preventDefault();
+      const newItem = {
+        id: Date.now(),
+        title: document.getElementById('newTitle').value,
+        category: document.getElementById('newCat').value,
+        date: document.getElementById('newDate').value,
+        body: document.getElementById('newBody').value
+      };
+      newsData.unshift(newItem);
+      saveNews();
+      renderNews();
+      e.target.reset();
+      document.getElementById('newDate').value = '3 Desember 2026';
+      alert('Berita berhasil ditambahkan dan langsung tampil di website!');
+    }
+
+    function deleteNewsItem(id) {
+      if (!confirm('Hapus berita ini?')) return;
+      newsData = newsData.filter(n => n.id !== id);
+      saveNews();
+      renderNews();
+    }
+
+    function renderAdminList() {
+      const box = document.getElementById('adminNewsList');
+      if (!box) return;
+      box.innerHTML = newsData.map(item => `
+        <div class="flex items-center justify-between gap-2 p-2.5 rounded-lg border border-slate-200 bg-white">
+          <div class="truncate font-medium text-slate-800">${item.title}</div>
+          <button onclick="deleteNewsItem(${item.id})" class="text-xs text-red-600 hover:underline font-bold shrink-0">Hapus</button>
+        </div>
+      `).join('');
+    }
+
+    // PPDB Online
+    function submitPPDB(e) {
+      e.preventDefault();
+      const regNo = 'PPDB-SMPN1-' + Math.floor(1000 + Math.random() * 9000);
+      const nama = document.getElementById('ppdbNama').value;
+      const nisn = document.getElementById('ppdbNisn').value;
+      const asal = document.getElementById('ppdbAsal').value;
+      const jalur = document.getElementById('ppdbJalur').value;
+      const ortu = document.getElementById('ppdbOrtu').value;
+
+      document.getElementById('ppdbReceiptBody').innerHTML = `
+        <div class="bg-blue-50 p-3 rounded-xl border border-blue-200 flex justify-between items-center">
+          <span class="text-xs font-bold text-navy-800">Nomor Registrasi</span>
+          <span class="font-mono font-extrabold text-navy-900">${regNo}</span>
+        </div>
+        <div><strong>Nama Calon Siswa:</strong> ${nama}</div>
+        <div><strong>NISN:</strong> ${nisn}</div>
+        <div><strong>Asal Sekolah:</strong> ${asal}</div>
+        <div><strong>Jalur Pendaftaran:</strong> ${jalur}</div>
+        <div><strong>Orang Tua / Wali:</strong> ${ortu}</div>
+        <div class="text-xs text-slate-500 pt-2 border-t border-slate-200">
+          Simpan bukti ini untuk proses verifikasi berkas fisik di sekretariat PPDB SMPN 1 Plampang.
+        </div>
+      `;
+      document.getElementById('ppdbModal').classList.remove('hidden');
+      e.target.reset();
+    }
+
+    // Tracking Tiket TU
+    function checkTicket() {
+      const val = document.getElementById('ticketInput').value.trim().toUpperCase();
+      const res = document.getElementById('ticketResult');
+      res.classList.remove('hidden');
+
+      if (val === 'TU-001') {
+        res.innerHTML = `<div class="text-emerald-400 font-bold">Status: SELESAI DIPROSES</div><div class="text-slate-300 mt-1">Legalisir Ijazah & SKHUN sudah ditandatangani Kepala Sekolah dan siap diambil di ruang Tata Usaha.</div>`;
+      } else if (val === 'TU-002') {
+        res.innerHTML = `<div class="text-gold-400 font-bold">Status: DALAM VERIFIKASI</div><div class="text-slate-300 mt-1">Surat Keterangan Aktif Siswa sedang dalam proses penomoran administrasi TU.</div>`;
+      } else {
+        res.innerHTML = `<div class="text-rose-400 font-bold">Nomor Tiket Tidak Ditemukan</div><div class="text-slate-300 mt-1">Pastikan nomor tiket sesuai atau hubungi Tata Usaha SMPN 1 Plampang di (0371) 23862.</div>`;
+      }
+    }
+
+    renderNews();
+  </script>
+</body>
+</html>
