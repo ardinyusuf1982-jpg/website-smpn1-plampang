@@ -232,7 +232,7 @@
         <p class="text-slate-600 text-sm sm:text-base mt-2">Komitmen bersama mewujudkan lingkungan belajar yang disiplin, inklusif, dan bersinergi dengan orang tua peserta didik.</p>
       </div>
 
-      <!-- Tabs -->
+  <!-- Tabs -->
       <div class="flex flex-wrap justify-center gap-2 mb-8">
         <button onclick="switchProfileTab('sambutan')" id="tab-sambutan" class="profile-tab px-5 py-2.5 rounded-xl bg-navy-800 text-white font-semibold text-sm shadow">Sambutan Kepala Sekolah</button>
         <button onclick="switchProfileTab('visimisi')" id="tab-visimisi" class="profile-tab px-5 py-2.5 rounded-xl bg-white text-slate-700 hover:bg-slate-100 border border-slate-200 font-semibold text-sm">Visi & Misi</button>
@@ -315,262 +315,54 @@
       <!-- Tab Content: Data Guru & Beban Kerja -->
       <div id="content-guru" class="profile-content hidden bg-white rounded-2xl shadow-sm border border-slate-200 p-6 sm:p-10">
         <div class="mb-6">
-          <h3 class="text-lg font-extrabold text-navy-900">Daftar Pendidik & Pembagian Beban Kerja (33 Orang)</h3>
-          <p class="text-xs sm:text-sm text-slate-500">Data guru beserta NIP/NUPTK, mata pelajaran, dan rincian beban kerja/JP.</p>
+          <h3 class="text-lg font-extrabold text-navy-900">Daftar Pendidik, Beban Kerja & Sapaan</h3>
+          <p class="text-xs sm:text-sm text-slate-500">Profil guru dengan inisial nama, mata pelajaran, beban kerja, serta pesan sapaan untuk murid dan masyarakat.</p>
         </div>
-        <div class="overflow-x-auto rounded-xl border border-slate-200">
-          <table class="w-full text-left border-collapse text-sm">
-            <thead>
-              <tr class="bg-navy-900 text-white text-xs uppercase tracking-wider">
-                <th class="p-3.5">No</th>
-                <th class="p-3.5">Nama Lengkap & Gelar</th>
-                <th class="p-3.5">NIP / NUPTK</th>
-                <th class="p-3.5">Mata Pelajaran</th>
-                <th class="p-3.5">Beban Kerja (JP) & Tugas Tambahan</th>
-              </tr>
-            </thead>
-            <tbody class="divide-y divide-slate-200 text-slate-700">
-              <tr class="hover:bg-slate-50">
-                <td class="p-3.5 font-semibold">1</td>
-                <td class="p-3.5 font-bold text-navy-900">Mustamar, S.Pd</td>
-                <td class="p-3.5 text-xs text-slate-500">NIP.196804241994121004</td>
-                <td class="p-3.5">Guru Mata Pelajaran</td>
-                <td class="p-3.5"><em>Perlu dilengkapi (JP & Tugas Tambahan)</em></td>
-              </tr>
-              <tr class="hover:bg-slate-50">
-                <td class="p-3.5 font-semibold">2</td>
-                <td class="p-3.5 font-bold text-navy-900">Kamasiah, S.Pd</td>
-                <td class="p-3.5 text-xs text-slate-500">NIP.196708101991112001</td>
-                <td class="p-3.5">Guru Mata Pelajaran</td>
-                <td class="p-3.5"><em>Perlu dilengkapi (JP & Tugas Tambahan)</em></td>
-              </tr>
-              <tr class="hover:bg-slate-50">
-                <td class="p-3.5 font-semibold">3</td>
-                <td class="p-3.5 font-bold text-navy-900">Ainuddin, S.Pd</td>
-                <td class="p-3.5 text-xs text-slate-500">NIP.196808241995011 002</td>
-                <td class="p-3.5">Guru Mata Pelajaran</td>
-                <td class="p-3.5"><em>Perlu dilengkapi (JP & Tugas Tambahan)</em></td>
-              </tr>
-              <tr class="hover:bg-slate-50">
-                <td class="p-3.5 font-semibold">4</td>
-                <td class="p-3.5 font-bold text-navy-900">Iin Andriani, S.Pd</td>
-                <td class="p-3.5 text-xs text-slate-500">NIP. 197907192008012013</td>
-                <td class="p-3.5">Guru Mata Pelajaran</td>
-                <td class="p-3.5"><em>Perlu dilengkapi (JP & Tugas Tambahan)</em></td>
-              </tr>
-              <tr class="hover:bg-slate-50">
-                <td class="p-3.5 font-semibold">5</td>
-                <td class="p-3.5 font-bold text-navy-900">Lalu Pathurrahman, S.Pd</td>
-                <td class="p-3.5 text-xs text-slate-500">NIP. 196712312002121056</td>
-                <td class="p-3.5">Guru Mata Pelajaran</td>
-                <td class="p-3.5"><em>Perlu dilengkapi (JP & Tugas Tambahan)</em></td>
-              </tr>
-              <tr class="hover:bg-slate-50">
-                <td class="p-3.5 font-semibold">6</td>
-                <td class="p-3.5 font-bold text-navy-900">Hariyati, S.Pd</td>
-                <td class="p-3.5 text-xs text-slate-500">NIP. 197107052006042034</td>
-                <td class="p-3.5">Guru Mata Pelajaran</td>
-                <td class="p-3.5"><em>Perlu dilengkapi (JP & Tugas Tambahan)</em></td>
-              </tr>
-              <tr class="hover:bg-slate-50">
-                <td class="p-3.5 font-semibold">7</td>
-                <td class="p-3.5 font-bold text-navy-900">Asih Windaryani, S.Pd</td>
-                <td class="p-3.5 text-xs text-slate-500">NIP.197701312008012 014</td>
-                <td class="p-3.5">Guru Mata Pelajaran</td>
-                <td class="p-3.5"><em>Perlu dilengkapi (JP & Tugas Tambahan)</em></td>
-              </tr>
-              <tr class="hover:bg-slate-50">
-                <td class="p-3.5 font-semibold">8</td>
-                <td class="p-3.5 font-bold text-navy-900">Zulman, S. Ag</td>
-                <td class="p-3.5 text-xs text-slate-500">NIP. 197609012008101010</td>
-                <td class="p-3.5">Guru Mata Pelajaran</td>
-                <td class="p-3.5"><em>Perlu dilengkapi (JP & Tugas Tambahan)</em></td>
-              </tr>
-              <tr class="hover:bg-slate-50">
-                <td class="p-3.5 font-semibold">9</td>
-                <td class="p-3.5 font-bold text-navy-900">Abdul Mussapa, S.Pd</td>
-                <td class="p-3.5 text-xs text-slate-500">NIP.196912312007011343</td>
-                <td class="p-3.5">Guru Mata Pelajaran</td>
-                <td class="p-3.5"><em>Perlu dilengkapi (JP & Tugas Tambahan)</em></td>
-              </tr>
-              <tr class="hover:bg-slate-50">
-                <td class="p-3.5 font-semibold">10</td>
-                <td class="p-3.5 font-bold text-navy-900">Sri Mulianti, S.Pd</td>
-                <td class="p-3.5 text-xs text-slate-500">NIP. 197306062014062005</td>
-                <td class="p-3.5">Guru Mata Pelajaran</td>
-                <td class="p-3.5"><em>Perlu dilengkapi (JP & Tugas Tambahan)</em></td>
-              </tr>
-              <tr class="hover:bg-slate-50">
-                <td class="p-3.5 font-semibold">11</td>
-                <td class="p-3.5 font-bold text-navy-900">Rusdan, S.Pd</td>
-                <td class="p-3.5 text-xs text-slate-500">NIP.19800407 2021211002</td>
-                <td class="p-3.5">Guru Mata Pelajaran</td>
-                <td class="p-3.5"><em>Perlu dilengkapi (JP & Tugas Tambahan)</em></td>
-              </tr>
-              <tr class="hover:bg-slate-50">
-                <td class="p-3.5 font-semibold">12</td>
-                <td class="p-3.5 font-bold text-navy-900">M Saleh, S.E</td>
-                <td class="p-3.5 text-xs text-slate-500">NIP.198308182022211 017</td>
-                <td class="p-3.5">Guru Mata Pelajaran</td>
-                <td class="p-3.5"><em>Perlu dilengkapi (JP & Tugas Tambahan)</em></td>
-              </tr>
-              <tr class="hover:bg-slate-50">
-                <td class="p-3.5 font-semibold">13</td>
-                <td class="p-3.5 font-bold text-navy-900">Hermanto, S.Pd</td>
-                <td class="p-3.5 text-xs text-slate-500">NIP.19820201 2022211002</td>
-                <td class="p-3.5">Guru Mata Pelajaran</td>
-                <td class="p-3.5"><em>Perlu dilengkapi (JP & Tugas Tambahan)</em></td>
-              </tr>
-              <tr class="hover:bg-slate-50">
-                <td class="p-3.5 font-semibold">14</td>
-                <td class="p-3.5 font-bold text-navy-900">Salim, S.Pd</td>
-                <td class="p-3.5 text-xs text-slate-500">NIP. 197806052023211007</td>
-                <td class="p-3.5">Guru Mata Pelajaran</td>
-                <td class="p-3.5"><em>Perlu dilengkapi (JP & Tugas Tambahan)</em></td>
-              </tr>
-              <tr class="hover:bg-slate-50">
-                <td class="p-3.5 font-semibold">15</td>
-                <td class="p-3.5 font-bold text-navy-900">Zul Gunawan, S.Pd</td>
-                <td class="p-3.5 text-xs text-slate-500">NIP. 198510162023211009</td>
-                <td class="p-3.5">Guru Mata Pelajaran</td>
-                <td class="p-3.5"><em>Perlu dilengkapi (JP & Tugas Tambahan)</em></td>
-              </tr>
-              <tr class="hover:bg-slate-50">
-                <td class="p-3.5 font-semibold">16</td>
-                <td class="p-3.5 font-bold text-navy-900">Sari Dewi, S.Pd</td>
-                <td class="p-3.5 text-xs text-slate-500">NIP. 198705032023212025</td>
-                <td class="p-3.5">Guru Mata Pelajaran</td>
-                <td class="p-3.5"><em>Perlu dilengkapi (JP & Tugas Tambahan)</em></td>
-              </tr>
-              <tr class="hover:bg-slate-50">
-                <td class="p-3.5 font-semibold">17</td>
-                <td class="p-3.5 font-bold text-navy-900">Sri Naningsih, S.Pd</td>
-                <td class="p-3.5 text-xs text-slate-500">NIP. 199108272023212034</td>
-                <td class="p-3.5">Guru Mata Pelajaran</td>
-                <td class="p-3.5"><em>Perlu dilengkapi (JP & Tugas Tambahan)</em></td>
-              </tr>
-              <tr class="hover:bg-slate-50">
-                <td class="p-3.5 font-semibold">18</td>
-                <td class="p-3.5 font-bold text-navy-900">Aprilia, S.Pd</td>
-                <td class="p-3.5 text-xs text-slate-500">NIP. 199704102024212036</td>
-                <td class="p-3.5">Guru Mata Pelajaran</td>
-                <td class="p-3.5"><em>Perlu dilengkapi (JP & Tugas Tambahan)</em></td>
-              </tr>
-              <tr class="hover:bg-slate-50">
-                <td class="p-3.5 font-semibold">19</td>
-                <td class="p-3.5 font-bold text-navy-900">Eka Mantari, S.Pd</td>
-                <td class="p-3.5 text-xs text-slate-500">NIP. 199108172024212032</td>
-                <td class="p-3.5">Guru Mata Pelajaran</td>
-                <td class="p-3.5"><em>Perlu dilengkapi (JP & Tugas Tambahan)</em></td>
-              </tr>
-              <tr class="hover:bg-slate-50">
-                <td class="p-3.5 font-semibold">20</td>
-                <td class="p-3.5 font-bold text-navy-900">Akmal Rateja Sukmana, S.Pd</td>
-                <td class="p-3.5 text-xs text-slate-500">NIP. 198806052024211013</td>
-                <td class="p-3.5">Guru Mata Pelajaran</td>
-                <td class="p-3.5"><em>Perlu dilengkapi (JP & Tugas Tambahan)</em></td>
-              </tr>
-              <tr class="hover:bg-slate-50">
-                <td class="p-3.5 font-semibold">21</td>
-                <td class="p-3.5 font-bold text-navy-900">Yuyun Fuji Lestari, S.Pd</td>
-                <td class="p-3.5 text-xs text-slate-500">NIP. 198605042024212015</td>
-                <td class="p-3.5">Guru Mata Pelajaran</td>
-                <td class="p-3.5"><em>Perlu dilengkapi (JP & Tugas Tambahan)</em></td>
-              </tr>
-              <tr class="hover:bg-slate-50">
-                <td class="p-3.5 font-semibold">22</td>
-                <td class="p-3.5 font-bold text-navy-900">Adekayanti, S.Pd</td>
-                <td class="p-3.5 text-xs text-slate-500">NIP. 198709292024212024</td>
-                <td class="p-3.5">Guru Mata Pelajaran</td>
-                <td class="p-3.5"><em>Perlu dilengkapi (JP & Tugas Tambahan)</em></td>
-              </tr>
-              <tr class="hover:bg-slate-50">
-                <td class="p-3.5 font-semibold">23</td>
-                <td class="p-3.5 font-bold text-navy-900">Dwi Fitnasari, S.Pd</td>
-                <td class="p-3.5 text-xs text-slate-500">NIP. 199106162024212043</td>
-                <td class="p-3.5">Guru Mata Pelajaran</td>
-                <td class="p-3.5"><em>Perlu dilengkapi (JP & Tugas Tambahan)</em></td>
-              </tr>
-              <tr class="hover:bg-slate-50">
-                <td class="p-3.5 font-semibold">24</td>
-                <td class="p-3.5 font-bold text-navy-900">Hairuman Wadi, S.Pd.I</td>
-                <td class="p-3.5 text-xs text-slate-500">NIP. 198007012024211005</td>
-                <td class="p-3.5">Guru Mata Pelajaran</td>
-                <td class="p-3.5"><em>Perlu dilengkapi (JP & Tugas Tambahan)</em></td>
-              </tr>
-              <tr class="hover:bg-slate-50">
-                <td class="p-3.5 font-semibold">25</td>
-                <td class="p-3.5 font-bold text-navy-900">Novia Susanti, S.Pd</td>
-                <td class="p-3.5 text-xs text-slate-500">NIP. 198811212019032004</td>
-                <td class="p-3.5">Guru Mata Pelajaran</td>
-                <td class="p-3.5"><em>Perlu dilengkapi (JP & Tugas Tambahan)</em></td>
-              </tr>
-              <tr class="hover:bg-slate-50">
-                <td class="p-3.5 font-semibold">26</td>
-                <td class="p-3.5 font-bold text-navy-900">Dandi Nurmansyah Wijaya, S.Pd</td>
-                <td class="p-3.5 text-xs text-slate-500">NIP. 200008232025211038</td>
-                <td class="p-3.5">Guru Mata Pelajaran</td>
-                <td class="p-3.5"><em>Perlu dilengkapi (JP & Tugas Tambahan)</em></td>
-              </tr>
-              <tr class="hover:bg-slate-50">
-                <td class="p-3.5 font-semibold">27</td>
-                <td class="p-3.5 font-bold text-navy-900">Alfi Suciarti Risqiani, S.Pd</td>
-                <td class="p-3.5 text-xs text-slate-500">NUPTK. 7552776677230122</td>
-                <td class="p-3.5">Guru Mata Pelajaran</td>
-                <td class="p-3.5"><em>Perlu dilengkapi (JP & Tugas Tambahan)</em></td>
-              </tr>
-              <tr class="hover:bg-slate-50">
-                <td class="p-3.5 font-semibold">28</td>
-                <td class="p-3.5 font-bold text-navy-900">Kiki Intan Berliani, SH</td>
-                <td class="p-3.5 text-xs text-slate-500">NUPTK. 6735777678230062</td>
-                <td class="p-3.5">Guru Mata Pelajaran</td>
-                <td class="p-3.5"><em>Perlu dilengkapi (JP & Tugas Tambahan)</em></td>
-              </tr>
-              <tr class="hover:bg-slate-50">
-                <td class="p-3.5 font-semibold">29</td>
-                <td class="p-3.5 font-bold text-navy-900">Fajar Fitri Utami, S.Pd</td>
-                <td class="p-3.5 text-xs text-slate-500">NUPTK. 6648776677230102</td>
-                <td class="p-3.5">Guru Mata Pelajaran</td>
-                <td class="p-3.5"><em>Perlu dilengkapi (JP & Tugas Tambahan)</em></td>
-              </tr>
-              <tr class="hover:bg-slate-50">
-                <td class="p-3.5 font-semibold">30</td>
-                <td class="p-3.5 font-bold text-navy-900">Anugrah Febriansyah, S.Hum</td>
-                <td class="p-3.5 text-xs text-slate-500">NUPTK.0533772673130332</td>
-                <td class="p-3.5">Guru Mata Pelajaran</td>
-                <td class="p-3.5"><em>Perlu dilengkapi (JP & Tugas Tambahan)</em></td>
-              </tr>
-              <tr class="hover:bg-slate-50">
-                <td class="p-3.5 font-semibold">31</td>
-                <td class="p-3.5 font-bold text-navy-900">Wawan Sukmawansyah, S.Pd</td>
-                <td class="p-3.5 text-xs text-slate-500">NUPTK: -</td>
-                <td class="p-3.5">Guru Mata Pelajaran</td>
-                <td class="p-3.5"><em>Perlu dilengkapi (JP & Tugas Tambahan)</em></td>
-              </tr>
-              <tr class="hover:bg-slate-50">
-                <td class="p-3.5 font-semibold">32</td>
-                <td class="p-3.5 font-bold text-navy-900">Rangga Juli Adrianzah, S.Pd</td>
-                <td class="p-3.5 text-xs text-slate-500">NUPTK: -</td>
-                <td class="p-3.5">Guru Mata Pelajaran</td>
-                <td class="p-3.5"><em>Perlu dilengkapi (JP & Tugas Tambahan)</em></td>
-              </tr>
-              <tr class="hover:bg-slate-50">
-                <td class="p-3.5 font-semibold">33</td>
-                <td class="p-3.5 font-bold text-navy-900">Hepri Eka Denianto, S.Pd</td>
-                <td class="p-3.5 text-xs text-slate-500">NUPTK. 2735763664200032</td>
-                <td class="p-3.5">Guru Mata Pelajaran</td>
-                <td class="p-3.5"><em>Perlu dilengkapi (JP & Tugas Tambahan)</em></td>
-              </tr>
-            </tbody>
-          </table>
+
+        <div class="grid md:grid-cols-2 gap-5">
+          <!-- Contoh Kartu Profil Guru 1 -->
+          <div class="p-5 rounded-2xl border border-slate-200 bg-slate-50/70 flex flex-col justify-between gap-4">
+            <div class="flex items-start gap-4">
+              <div class="w-12 h-12 shrink-0 rounded-xl bg-navy-800 text-gold-400 font-extrabold text-lg flex items-center justify-center shadow">
+                M
+              </div>
+              <div>
+                <h4 class="font-extrabold text-navy-900 text-base">Mustamar, S.Pd</h4>
+                <p class="text-xs text-slate-500">NIP.196804241994121004</p>
+                <p class="text-xs font-semibold text-navy-700 mt-1">Mapel: [Isi Mata Pelajaran]</p>
+                <p class="text-xs text-slate-600 mt-0.5">Beban Kerja: [Isi JP & Tugas Tambahan]</p>
+              </div>
+            </div>
+            <blockquote class="text-xs sm:text-sm italic text-slate-700 bg-white border-l-4 border-navy-700 px-3.5 py-2.5 rounded-r-xl">
+              "Semangat belajar anak-anak hebat SMPN 1 Plampang, teruslah berproses dengan jujur dan disiplin."
+            </blockquote>
+          </div>
+
+          <!-- Contoh Kartu Profil Guru 2 -->
+          <div class="p-5 rounded-2xl border border-slate-200 bg-slate-50/70 flex flex-col justify-between gap-4">
+            <div class="flex items-start gap-4">
+              <div class="w-12 h-12 shrink-0 rounded-xl bg-navy-800 text-gold-400 font-extrabold text-lg flex items-center justify-center shadow">
+                K
+              </div>
+              <div>
+                <h4 class="font-extrabold text-navy-900 text-base">Kamasiah, S.Pd</h4>
+                <p class="text-xs text-slate-500">NIP.196708101991112001</p>
+                <p class="text-xs font-semibold text-navy-700 mt-1">Mapel: [Isi Mata Pelajaran]</p>
+                <p class="text-xs text-slate-600 mt-0.5">Beban Kerja: [Isi JP & Tugas Tambahan]</p>
+              </div>
+            </div>
+            <blockquote class="text-xs sm:text-sm italic text-slate-700 bg-white border-l-4 border-navy-700 px-3.5 py-2.5 rounded-r-xl">
+              "Mari bersama menumbuhkan rasa ingin tahu dan karakter baik setiap hari di sekolah."
+            </blockquote>
+          </div>
         </div>
       </div>
 
       <!-- Tab Content: Tenaga Tata Usaha (TU) -->
       <div id="content-tu" class="profile-content hidden bg-white rounded-2xl shadow-sm border border-slate-200 p-6 sm:p-10">
         <div class="mb-6">
-          <h3 class="text-lg font-extrabold text-navy-900">Tenaga Kependidikan / Tata Usaha (TU) (6 Orang)</h3>
-          <p class="text-xs sm:text-sm text-slate-500">Daftar staf tata usaha beserta NIP/NUPTK, jabatan, dan beban kerja layanan operasional.</p>
+          <h3 class="text-lg font-extrabold text-navy-900">Tenaga Kependidikan / Tata Usaha (TU)</h3>
+          <p class="text-xs sm:text-sm text-slate-500">Daftar staf tata usaha beserta jabatan dan rincian beban kerja layanan operasional.</p>
         </div>
         <div class="overflow-x-auto rounded-xl border border-slate-200">
           <table class="w-full text-left border-collapse text-sm">
@@ -579,52 +371,17 @@
                 <th class="p-3.5">No</th>
                 <th class="p-3.5">Nama Lengkap</th>
                 <th class="p-3.5">NIP / NUPTK</th>
-                <th class="p-3.5">Kategori</th>
-                <th class="p-3.5">Jabatan & Rincian Beban Kerja</th>
+                <th class="p-3.5">Jabatan</th>
+                <th class="p-3.5">Rincian Beban Kerja / Tugas Pokok</th>
               </tr>
             </thead>
             <tbody class="divide-y divide-slate-200 text-slate-700">
               <tr class="hover:bg-slate-50">
                 <td class="p-3.5 font-semibold">1</td>
-                <td class="p-3.5 font-bold text-navy-900">Ajmawati, S.AP</td>
-                <td class="p-3.5 text-xs text-slate-500">196906051990032010</td>
-                <td class="p-3.5">Tenaga Tata Usaha (TU)</td>
-                <td class="p-3.5"><em>Perlu dilengkapi (Jabatan & Beban Kerja)</em></td>
-              </tr>
-              <tr class="hover:bg-slate-50">
-                <td class="p-3.5 font-semibold">2</td>
-                <td class="p-3.5 font-bold text-navy-900">Toni Ilham A.Md</td>
-                <td class="p-3.5 text-xs text-slate-500">198210082015211000</td>
-                <td class="p-3.5">Tenaga Tata Usaha (TU)</td>
-                <td class="p-3.5"><em>Perlu dilengkapi (Jabatan & Beban Kerja)</em></td>
-              </tr>
-              <tr class="hover:bg-slate-50">
-                <td class="p-3.5 font-semibold">3</td>
                 <td class="p-3.5 font-bold text-navy-900">Ardin, S.Pd</td>
                 <td class="p-3.5 text-xs text-slate-500">198201102025211113</td>
-                <td class="p-3.5">Tenaga Tata Usaha (TU)</td>
-                <td class="p-3.5"><em>Perlu dilengkapi (Jabatan & Beban Kerja)</em></td>
-              </tr>
-              <tr class="hover:bg-slate-50">
-                <td class="p-3.5 font-semibold">4</td>
-                <td class="p-3.5 font-bold text-navy-900">Saparuddin</td>
-                <td class="p-3.5 text-xs text-slate-500">197912212025211052</td>
-                <td class="p-3.5">Tenaga Tata Usaha (TU)</td>
-                <td class="p-3.5"><em>Perlu dilengkapi (Jabatan & Beban Kerja)</em></td>
-              </tr>
-              <tr class="hover:bg-slate-50">
-                <td class="p-3.5 font-semibold">5</td>
-                <td class="p-3.5 font-bold text-navy-900">Kiki Intan Berliani, SH</td>
-                <td class="p-3.5 text-xs text-slate-500">NUPTK. 6735777678230062</td>
-                <td class="p-3.5">Tenaga Tata Usaha (TU)</td>
-                <td class="p-3.5"><em>Perlu dilengkapi (Jabatan & Beban Kerja)</em></td>
-              </tr>
-              <tr class="hover:bg-slate-50">
-                <td class="p-3.5 font-semibold">6</td>
-                <td class="p-3.5 font-bold text-navy-900">Anugrah Febriansyah, S.Hum</td>
-                <td class="p-3.5 text-xs text-slate-500">NUPTK.0533772673130332</td>
-                <td class="p-3.5">Tenaga Tata Usaha (TU)</td>
-                <td class="p-3.5"><em>Perlu dilengkapi (Jabatan & Beban Kerja)</em></td>
+                <td class="p-3.5">Operator Layanan Operasional</td>
+                <td class="p-3.5">Pengelolaan Data Sekolah, Administrasi, & Teknis CBT/IT</td>
               </tr>
             </tbody>
           </table>
