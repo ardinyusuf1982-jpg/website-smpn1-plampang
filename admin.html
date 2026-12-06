@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kelola Berita - Admin Sekolah</title>
+  <style>
+    * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+    body { background: #f1f5f9; margin: 0; padding: 20px; color: #1e293b; }
+    .container { max-width: 680px; margin: 20px auto; background: #ffffff; padding: 28px; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); }
+    h2 { margin-top: 0; color: #0f172a; border-bottom: 2px solid #e2e8f0; padding-bottom: 12px; }
+    .form-group { margin-bottom: 16px; }
+    label { display: block; font-weight: 600; margin-bottom: 6px; font-size: 14px; }
+    input, textarea { width: 100%; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 14px; }
+    input:focus, textarea:focus { outline: none; border-color: #2563eb; }
+    textarea { min-height: 140px; resize: vertical; }
+    small { display: block; color: #64748b; margin-top: 4px; font-size: 12px; }
+    button { background: #2563eb; color: #fff; border: none; padding: 12px 20px; border-radius: 8px; font-size: 15px; font-weight: 600; cursor: pointer; width: 100%; }
+    button:hover { background: #1d4ed8; }
+    button:disabled { background: #94a3b8; cursor: not-allowed; }
+    .status { margin-top: 16px; padding: 12px; border-radius: 8px; display: none; font-size: 14px; }
+    .status.sukses { background: #dcfce7; color: #166534; display: block; }
+    .status.error { background: #fee2e2; color: #991b1b; display: block; }
+    .nav-link { display: inline-block; margin-bottom: 16px; color: #2563eb; text-decoration: none; font-size: 14px; font-weight: 600; }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <a href="index.html" class="nav-link">← Lihat Halaman Berita Utama</a>
+  <h2>Tambah Berita Sekolah</h2>
+
+  <form id="formBerita">
+    <div class="form-group">
+      <label for="pin">PIN Keamanan Admin *</label>
+      <input type="password" id="pin" placeholder="Masukkan PIN Admin" required />
+      <small>PIN standar bawaan: <b>123456</b> (bisa diubah di bagian script bawah).</small>
+    </div>
+
+    <div class="form-group">
+      <label for="judul">Judul Berita *</label>
+      <input type="text" id="judul" placeholder="Contoh: Kegiatan Upacara Bendera Hari Senin" required />
+    </div>
+
+    <div class="form-group">
+      <label for="tanggal">Tanggal Terbit *</label>
+      <input type="date" id="tanggal" required />
+    </div>
+
+    <div class="form-group">
+      <label for="penulis">Nama Penulis / Admin *</label>
+      <input type="text" id="penulis" value="Admin Sekolah" required />
+    </div>
+
+    <div class="form-group">
+      <label for="foto">Link Foto (Google Drive / URL Gambar)</label>
+      <input type="url" id="foto" placeholder="https://drive.google.com/file/d/..." />
+      <small>Pastikan akses file di Google Drive sudah diatur ke "Siapa saja yang memiliki link".</small>
+    </div>
+
+    <div class="form-group">
+      <label for="video">Link Video YouTube (Opsional)</label>
+      <input type="url" id="video" placeholder="https://www.youtube.com/watch?v=..." />
+      <small>Tempel tautan video YouTube jika berita memiliki dokumentasi video.</small>
+    </div>
+
+    <div class="form-group">
+      <label for="isi">Isi Berita *</label>
+      <textarea id="isi" placeholder="Tulis isi lengkap berita sekolah di sini..." required></textarea>
+    </div>
+
+    <button type="submit" id="btnKirim">Publikasikan Berita</button>
+  </form>
+
+  <div id="pesanStatus" class="status"></div>
+</div>
+
+<script>
+  // 1. TEMPEL WEB APP URL DARI APPS SCRIPT DI BAWAH INI:
+  const WEB_APP_URL = 'TEMPEL_URL_WEB_APP_ANDA_DI_SINI';
+
+  // 2. UBAH PIN ADMIN SESUAI KEINGINAN ANDA:
+  const PIN_ADMIN = '123456';
+
+  // Set tanggal hari ini secara otomatis
+  document.getElementById('tanggal').valueAsDate = new Date();
+
+  const form = document.getElementById('formBerita');
+  const btnKirim = document.getElementById('btnKirim');
+  const pesanStatus = document.getElementById('pesanStatus');
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    pesanStatus.className = 'status';
+    pesanStatus.textContent = '';
+
+    const pinInput = document.getElementById('pin').value.trim();
+    if (pinInput !== PIN_ADMIN) {
+      pesanStatus.className = 'status error';
+      pesanStatus.textContent = 'PIN Admin salah! Berita batal dikirim.';
+      return;
+    }
+
+    const payload = {
+      tanggal: document.getElementById('tanggal').value,
+      judul: document.getElementById('judul').value.trim(),
+      isi: document.getElementById('isi').value.trim(),
+      foto: document.getElementById('foto').value.trim(),
+      video: document.getElementById('video').value.trim(),
+      penulis: document.getElementById('penulis').value.trim()
+    };
+
+    btnKirim.disabled = true;
+    btnKirim.textContent = 'Menyimpan berita...';
+
+    try {
+      const response = await fetch(WEB_APP_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(payload)
+      });
+
+      const hasil = await response.json();
+
+      if (hasil.status === 'sukses') {
+        pesanStatus.className = 'status sukses';
+        pesanStatus.textContent = 'Berhasil! Berita telah dipublikasikan ke website.';
+        form.reset();
+        document.getElementById('tanggal').valueAsDate = new Date();
+        document.getElementById('penulis').value = 'Admin Sekolah';
+      } else {
+        throw new Error(hasil.pesan || 'Gagal menyimpan data.');
+      }
+    } catch (err) {
+      pesanStatus.className = 'status error';
+      pesanStatus.textContent = 'Terjadi kesalahan: ' + err.message;
+    } finally {
+      btnKirim.disabled = false;
+      btnKirim.textContent = 'Publikasikan Berita';
+    }
+  });
+</script>
+
+</body>
+</html>
