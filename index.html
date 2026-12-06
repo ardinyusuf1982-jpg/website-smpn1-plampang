@@ -1421,5 +1421,14 @@ document.addEventListener('keydown', (e) => {
     <p id="modalFotoCaption" style="margin:10px 0 0;color:#f8fafc;font-size:14px;text-align:center;"></p>
   </div>
 </div>
+  <script>
+  document.addEventListener("DOMContentLoaded", function () {
+    const adminBtn = document.getElementById("adminBtn");
+    const params = new URLSearchParams(window.location.search);
+    if (adminBtn && params.get("admin") === "smpn1plampang") {
+      adminBtn.classList.remove("hidden");
+    }
+  });
+</script>
 </body>
 </html>
