@@ -1386,6 +1386,38 @@ async function renderNews() {
 }
 
 renderNews();
+    function bukaModalFoto(url, judul) {}
+  const modal = document.getElementById('modalFoto');
+  const img = document.getElementById('modalFotoImg');
+  const caption = document.getElementById('modalFotoCaption');
+  if (!modal || !img || !url) return;
+  img.src = url;
+  img.alt = judul || 'Foto Berita';
+  if (caption) caption.textContent = judul || '';
+  modal.style.display = 'flex';
+}
+
+function tutupModalFoto(event, paksaTutup = false) {
+  const modal = document.getElementById('modalFoto');
+  if (!modal) return;
+  if (paksaTutup || event.target === modal) {
+    modal.style.display = 'none';
+    const img = document.getElementById('modalFotoImg');
+    if (img) img.src = '';
+  }
+}
+
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') tutupModalFoto(e, true);
+});
+    
   </script>
+  <div id="modalFoto" onclick="tutupModalFoto(event)" style="display:none;position:fixed;inset:0;z-index:9999;background:rgba(15,23,42,0.88);align-items:center;justify-content:center;padding:20px;">
+  <div style="position:relative;max-width:92vw;max-height:90vh;">
+    <button type="button" onclick="tutupModalFoto(event, true)" aria-label="Tutup foto" style="position:absolute;top:-14px;right:-14px;width:36px;height:36px;border:none;border-radius:9999px;background:#ffffff;color:#0f172a;font-size:22px;font-weight:bold;cursor:pointer;line-height:1;">&times;</button>
+    <img id="modalFotoImg" src="" alt="" style="display:block;max-width:92vw;max-height:85vh;object-fit:contain;border-radius:10px;background:#ffffff;" />
+    <p id="modalFotoCaption" style="margin:10px 0 0;color:#f8fafc;font-size:14px;text-align:center;"></p>
+  </div>
+</div>
 </body>
 </html>
