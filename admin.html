@@ -1,145 +1,168 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="id">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Kelola Berita - Admin Sekolah</title>
-  <style>
-    * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
-    body { background: #f1f5f9; margin: 0; padding: 20px; color: #1e293b; }
-    .container { max-width: 680px; margin: 20px auto; background: #ffffff; padding: 28px; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); }
-    h2 { margin-top: 0; color: #0f172a; border-bottom: 2px solid #e2e8f0; padding-bottom: 12px; }
-    .form-group { margin-bottom: 16px; }
-    label { display: block; font-weight: 600; margin-bottom: 6px; font-size: 14px; }
-    input, textarea { width: 100%; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 14px; }
-    input:focus, textarea:focus { outline: none; border-color: #2563eb; }
-    textarea { min-height: 140px; resize: vertical; }
-    small { display: block; color: #64748b; margin-top: 4px; font-size: 12px; }
-    button { background: #2563eb; color: #fff; border: none; padding: 12px 20px; border-radius: 8px; font-size: 15px; font-weight: 600; cursor: pointer; width: 100%; }
-    button:hover { background: #1d4ed8; }
-    button:disabled { background: #94a3b8; cursor: not-allowed; }
-    .status { margin-top: 16px; padding: 12px; border-radius: 8px; display: none; font-size: 14px; }
-    .status.sukses { background: #dcfce7; color: #166534; display: block; }
-    .status.error { background: #fee2e2; color: #991b1b; display: block; }
-    .nav-link { display: inline-block; margin-bottom: 16px; color: #2563eb; text-decoration: none; font-size: 14px; font-weight: 600; }
-  </style>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Admin Berita — SMPN 1 Plampang</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
 </head>
-<body>
-
-<div class="container">
-  <a href="index.html" class="nav-link">← Lihat Halaman Berita Utama</a>
-  <h2>Tambah Berita Sekolah</h2>
-
-  <form id="formBerita">
-    <div class="form-group">
-      <label for="pin">PIN Keamanan Admin *</label>
-      <input type="password" id="pin" placeholder="Masukkan PIN Admin" required />
-      <small>PIN standar bawaan: <b>123456</b> (bisa diubah di bagian script bawah).</small>
+<body class="bg-light">
+  <nav class="navbar bg-white border-bottom mb-4">
+    <div class="container">
+      <span class="navbar-brand fw-bold">Admin CMS GAS — SMPN 1 Plampang</span>
+      <a class="btn btn-sm btn-outline-primary" href="./index.html">Lihat Website Publik</a>
     </div>
+  </nav>
 
-    <div class="form-group">
-      <label for="judul">Judul Berita *</label>
-      <input type="text" id="judul" placeholder="Contoh: Kegiatan Upacara Bendera Hari Senin" required />
+  <main class="container pb-5">
+    <div id="alertBox"></div>
+    <div class="row g-4">
+      <div class="col-lg-5">
+        <div class="card shadow-sm">
+          <div class="card-body">
+            <h1 class="h6 fw-bold mb-3">Publikasikan Berita Baru</h1>
+            <form id="newsForm" class="vstack gap-3">
+              <div>
+                <label class="form-label">Judul Berita</label>
+                <input type="text" id="judul" class="form-control" required />
+              </div>
+              <div>
+                <label class="form-label">Tanggal</label>
+                <input type="date" id="tanggal" class="form-control" />
+              </div>
+              <div>
+                <label class="form-label">Penulis</label>
+                <input type="text" id="penulis" class="form-control" value="Humas SMPN 1 Plampang" />
+              </div>
+              <div>
+                <label class="form-label">Isi Berita</label>
+                <textarea id="isi" class="form-control" rows="4" required></textarea>
+              </div>
+              <div>
+                <label class="form-label">Upload Foto ke Drive (Opsional)</label>
+                <input type="file" id="fotoFile" class="form-control" accept="image/*" />
+                <input type="text" id="fotoUrl" class="form-control mt-2" placeholder="Atau tempel link Google Drive / URL foto" />
+              </div>
+              <div>
+                <label class="form-label">Link Video (Opsional)</label>
+                <input type="url" id="video" class="form-control" placeholder="https://youtube.com/..." />
+              </div>
+              <button type="submit" class="btn btn-primary" id="btnSubmit">Publikasikan</button>
+            </form>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-7">
+        <div class="card shadow-sm">
+          <div class="card-body">
+            <h2 class="h6 fw-bold mb-3">Daftar Berita di Google Sheets</h2>
+            <div class="table-responsive">
+              <table class="table table-sm align-middle">
+                <thead><tr><th>Tanggal</th><th>Judul</th><th>Penulis</th><th class="text-end">Aksi</th></tr></thead>
+                <tbody id="newsRows"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
+  </main>
 
-    <div class="form-group">
-      <label for="tanggal">Tanggal Terbit *</label>
-      <input type="date" id="tanggal" required />
-    </div>
+  <script>
+    const GAS_WEB_APP_URL = 'TEMPEL_URL_WEB_APP_GAS_ANDA_DI_SINI';
+    document.getElementById('tanggal').value = new Date().toISOString().slice(0, 10);
 
-    <div class="form-group">
-      <label for="penulis">Nama Penulis / Admin *</label>
-      <input type="text" id="penulis" value="Admin Sekolah" required />
-    </div>
-
-    <div class="form-group">
-      <label for="foto">Link Foto (Google Drive / URL Gambar)</label>
-      <input type="url" id="foto" placeholder="https://drive.google.com/file/d/..." />
-      <small>Pastikan akses file di Google Drive sudah diatur ke "Siapa saja yang memiliki link".</small>
-    </div>
-
-    <div class="form-group">
-      <label for="video">Link Video YouTube (Opsional)</label>
-      <input type="url" id="video" placeholder="https://www.youtube.com/watch?v=..." />
-      <small>Tempel tautan video YouTube jika berita memiliki dokumentasi video.</small>
-    </div>
-
-    <div class="form-group">
-      <label for="isi">Isi Berita *</label>
-      <textarea id="isi" placeholder="Tulis isi lengkap berita sekolah di sini..." required></textarea>
-    </div>
-
-    <button type="submit" id="btnKirim">Publikasikan Berita</button>
-  </form>
-
-  <div id="pesanStatus" class="status"></div>
-</div>
-
-<script>
-  // 1. TEMPEL WEB APP URL DARI APPS SCRIPT DI BAWAH INI:
-  const WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbzS4wWsZjgXStUvVbYH5g0hs7_kfxaR_TkCaM2QXIpo7IgbN9xhjACu7DPkL7VJ63GN7w/exec';
-
-  // 2. UBAH PIN ADMIN SESUAI KEINGINAN ANDA:
-  const PIN_ADMIN = '123456';
-
-  // Set tanggal hari ini secara otomatis
-  document.getElementById('tanggal').valueAsDate = new Date();
-
-  const form = document.getElementById('formBerita');
-  const btnKirim = document.getElementById('btnKirim');
-  const pesanStatus = document.getElementById('pesanStatus');
-
-  form.addEventListener('submit', async (e) => {
-    e.preventDefault();
-    pesanStatus.className = 'status';
-    pesanStatus.textContent = '';
-
-    const pinInput = document.getElementById('pin').value.trim();
-    if (pinInput !== PIN_ADMIN) {
-      pesanStatus.className = 'status error';
-      pesanStatus.textContent = 'PIN Admin salah! Berita batal dikirim.';
-      return;
-    }
-
-    const payload = {
-      tanggal: document.getElementById('tanggal').value,
-      judul: document.getElementById('judul').value.trim(),
-      isi: document.getElementById('isi').value.trim(),
-      foto: document.getElementById('foto').value.trim(),
-      video: document.getElementById('video').value.trim(),
-      penulis: document.getElementById('penulis').value.trim()
+    const showAlert = (type, msg) => {
+      document.getElementById('alertBox').innerHTML = `<div class="alert alert-${type}">${msg}</div>`;
     };
 
-    btnKirim.disabled = true;
-    btnKirim.textContent = 'Menyimpan berita...';
-
-    try {
-      const response = await fetch(WEB_APP_URL, {
+    async function postGas(payload) {
+      const res = await fetch(GAS_WEB_APP_URL, {
         method: 'POST',
         headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify(payload)
+        body: JSON.stringify(payload),
       });
-
-      const hasil = await response.json();
-
-      if (hasil.status === 'sukses') {
-        pesanStatus.className = 'status sukses';
-        pesanStatus.textContent = 'Berhasil! Berita telah dipublikasikan ke website.';
-        form.reset();
-        document.getElementById('tanggal').valueAsDate = new Date();
-        document.getElementById('penulis').value = 'Admin Sekolah';
-      } else {
-        throw new Error(hasil.pesan || 'Gagal menyimpan data.');
-      }
-    } catch (err) {
-      pesanStatus.className = 'status error';
-      pesanStatus.textContent = 'Terjadi kesalahan: ' + err.message;
-    } finally {
-      btnKirim.disabled = false;
-      btnKirim.textContent = 'Publikasikan Berita';
+      return res.json();
     }
-  });
-</script>
 
+    function fileToBase64(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(String(reader.result).split(',')[1]);
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function loadList() {
+      const res = await fetch(`${GAS_WEB_APP_URL}?action=berita`);
+      const json = await res.json();
+      const rows = json.data || [];
+      const tbody = document.getElementById('newsRows');
+      tbody.innerHTML = rows.map((r) => `
+        <tr>
+          <td class="text-nowrap">${r.tanggal || ''}</td>
+          <td class="fw-semibold">${r.judul || ''}</td>
+          <td>${r.penulis || ''}</td>
+          <td class="text-end">
+            <button class="btn btn-sm btn-outline-danger" data-id="${r.id}">Hapus</button>
+          </td>
+        </tr>
+      `).join('') || '<tr><td colspan="4" class="text-muted">Belum ada berita.</td></tr>';
+
+      tbody.querySelectorAll('[data-id]').forEach((btn) => {
+        btn.addEventListener('click', async () => {
+          const out = await postGas({ action: 'hapus_berita', id: btn.dataset.id });
+          if (!out.ok) return showAlert('danger', out.error);
+          showAlert('success', 'Berita dihapus dari Google Sheets.');
+          loadList();
+        });
+      });
+    }
+
+    document.getElementById('newsForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById('btnSubmit');
+      btn.disabled = true;
+      try {
+        let foto = document.getElementById('fotoUrl').value.trim();
+        const file = document.getElementById('fotoFile').files?.[0];
+        if (file) {
+          const base64 = await fileToBase64(file);
+          const up = await postGas({
+            action: 'upload_foto',
+            filename: file.name,
+            mimeType: file.type,
+            base64,
+          });
+          if (!up.ok) throw new Error(up.error || 'Upload foto gagal');
+          foto = up.url;
+        }
+
+        const out = await postGas({
+          action: 'tambah_berita',
+          judul: document.getElementById('judul').value.trim(),
+          tanggal: document.getElementById('tanggal').value,
+          penulis: document.getElementById('penulis').value.trim(),
+          isi: document.getElementById('isi').value.trim(),
+          foto,
+          video: document.getElementById('video').value.trim(),
+        });
+        if (!out.ok) throw new Error(out.error || 'Gagal menyimpan berita');
+
+        showAlert('success', 'Berita berhasil dipublikasikan ke Google Sheets.');
+        document.getElementById('newsForm').reset();
+        document.getElementById('tanggal').value = new Date().toISOString().slice(0, 10);
+        loadList();
+      } catch (err) {
+        showAlert('danger', err.message);
+      } finally {
+        btn.disabled = false;
+      }
+    });
+
+    loadList();
+  </script>
 </body>
 </html>
